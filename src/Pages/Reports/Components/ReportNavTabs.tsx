@@ -1,16 +1,17 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Wrench, BellRing, Users, CalendarCheck, AlertTriangle } from 'lucide-react';
+import { Wrench, BellRing, Users, CalendarCheck, AlertTriangle, Boxes } from 'lucide-react';
 
 export const ReportNavTabs: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const path = location.pathname;
 
-  const isTools = path === '/dashboard' || (path.includes('/tools') && !path.includes('/activities') && !path.includes('/low-stock'));
+  const isTools = path === '/dashboard' || (path.includes('/tools') && !path.includes('/activities') && !path.includes('/low-stock') && !path.includes('/stock-report'));
   const isPayments = path.includes('/payment-reminders');
   const isWorkforce = path.includes('/workforce-report');
   const isActivities = path.includes('/activities-report');
+  const isStock = path.includes('/stock-report');
   const isLowStock = path.includes('/low-stock-report');
 
   return (
@@ -123,6 +124,30 @@ export const ReportNavTabs: React.FC = () => {
       >
         <CalendarCheck size={13} />
         <span>Activities</span>
+      </button>
+
+      <button
+        onClick={() => navigate('/dashboard/stock-report')}
+        type="button"
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 6,
+          padding: '7px 12px',
+          borderRadius: 9,
+          fontSize: 12,
+          fontWeight: 700,
+          border: 'none',
+          cursor: 'pointer',
+          whiteSpace: 'nowrap',
+          background: isStock ? '#059669' : 'transparent',
+          color: isStock ? '#ffffff' : '#64748b',
+          boxShadow: isStock ? '0 2px 6px rgba(5, 150, 105, 0.25)' : 'none',
+          transition: 'all 0.15s ease',
+        }}
+      >
+        <Boxes size={13} />
+        <span>Complete Stock</span>
       </button>
 
       <button

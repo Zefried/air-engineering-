@@ -789,3 +789,40 @@
 .btn-product-save:hover {
   background: #1e293b;
 }
+
+/* M3 Mobile Conversion (< 768px) */
+@media (max-width: 767px) {
+  .products-page {
+    padding: 4px 2px 16px !important;
+  }
+  .products-header {
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+  .products-header-text h1 {
+    font-size: 1.35rem;
+  }
+  .btn-add-product-dark {
+    display: none !important; /* Handled by M3Fab */
+  }
+  .btn-manage-categories {
+    min-height: 42px;
+    border-radius: 12px;
+    width: 100%;
+    justify-content: center;
+  }
+  .product-stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    margin-bottom: 14px;
+  }
+  .products-table-container {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .responsive-table-wrapper {
+    overflow: visible !important;
+  }
+}

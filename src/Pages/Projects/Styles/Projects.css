@@ -480,3 +480,39 @@
   color: #64748b;
   font-size: 13.5px;
 }
+
+/* M3 Mobile Conversion (< 768px) */
+@media (max-width: 767px) {
+  .projects-container {
+    padding: 4px 2px 16px !important;
+  }
+  .projects-header {
+    margin-bottom: 14px;
+  }
+  .projects-title-area h1 {
+    font-size: 20px;
+  }
+  .btn-header-add {
+    display: none !important; /* Handled by M3Fab */
+  }
+  .projects-nav-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 14px;
+    border-bottom: none;
+    gap: 8px;
+  }
+  .projects-nav-tab-btn {
+    min-height: 40px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+  .projects-nav-tab-btn.active {
+    background: var(--md-sys-color-primary-container, #e0e7ff);
+    color: var(--md-sys-color-on-primary-container, #1e1b4b);
+    border-color: transparent;
+  }
+}

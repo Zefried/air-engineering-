@@ -16,6 +16,7 @@ import {
   Check
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { M3Fab } from '../../Components/M3/M3Fab';
 import './Styles/Products.css';
 import { INITIAL_PRODUCTS } from './productTypes';
 import type { ProductItem } from './productTypes';
@@ -839,6 +840,9 @@ export const Products: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Mobile M3 Floating Action Button */}
+      <M3Fab icon={<Plus size={22} />} label="Add Product" to="/dashboard/add-product" />
     </div>
   );
 };

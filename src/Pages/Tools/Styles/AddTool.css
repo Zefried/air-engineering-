@@ -200,3 +200,14 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* M3 Mobile Conversion (< 768px) */
+@media (max-width: 767px) {
+  .add-tool-page {
+    padding: 4px 2px 16px !important;
+  }
+  .add-tool-card {
+    border-radius: 16px !important;
+    padding: 16px 14px !important;
+  }
+}

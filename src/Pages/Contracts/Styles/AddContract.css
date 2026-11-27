@@ -34,3 +34,11 @@
 .btn-submit { background: var(--accent, #0d9488); border: 1px solid var(--accent, #0d9488); color: #ffffff; }
 .btn-submit:hover { background: #0f766e; border-color: #0f766e; }
 @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+
+/* M3 Mobile Conversion (< 768px) */
+@media (max-width: 767px) {
+  .add-contract-page,
+  .add-contract-container {
+    padding: 4px 2px 16px !important;
+  }
+}

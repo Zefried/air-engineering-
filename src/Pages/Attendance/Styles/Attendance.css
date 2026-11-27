@@ -530,3 +530,43 @@
   color: #991b1b;
   border: 1px solid #fecaca;
 }
+
+/* M3 Mobile Conversion (< 768px) */
+@media (max-width: 767px) {
+  .attendance-page-container {
+    padding: 4px 2px 16px !important;
+  }
+  .attendance-header-row {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .attendance-header-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+  .attendance-btn-outline,
+  .attendance-btn-primary {
+    min-height: 44px;
+    border-radius: 12px;
+    justify-content: center;
+  }
+  .attendance-kpi-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .attendance-kpi-card {
+    padding: 12px !important;
+    border-radius: 16px !important;
+  }
+  .attendance-calendar-card {
+    padding: 12px 10px !important;
+    border-radius: 16px !important;
+  }
+  .calendar-days-grid {
+    gap: 4px !important;
+  }
+}

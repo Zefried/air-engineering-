@@ -12,6 +12,7 @@ import {
   ListOrdered
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { M3Fab } from '../../Components/M3/M3Fab';
 import './Styles/Projects.css';
 import type { ProjectSiteItem, ProjectWorker, ProjectStatus } from './projectTypes';
 import { INITIAL_PROJECT_SITES } from './projectTypes';
@@ -498,6 +499,9 @@ export const Projects: React.FC = () => {
         defaultProjectId={modalProjectId}
         onSuccess={handleMaterialSuccess}
       />
+
+      {/* Mobile M3 Floating Action Button */}
+      <M3Fab icon={<Plus size={22} />} label="New Project" to="/dashboard/add-project" />
     </div>
   );
 };

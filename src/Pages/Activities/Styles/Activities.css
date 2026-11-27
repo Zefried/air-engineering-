@@ -358,3 +358,37 @@
   color: #64748b;
   margin: 0 0 6px 0;
 }
+
+/* M3 Mobile Conversion (< 768px) */
+@media (max-width: 767px) {
+  .activities-container {
+    padding: 4px 2px 16px !important;
+  }
+  .activities-header-row {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .activities-kpi-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .activities-kpi-card {
+    padding: 12px !important;
+    border-radius: 16px !important;
+  }
+  .activity-list-card {
+    border-radius: 16px !important;
+    padding: 14px !important;
+  }
+  .activity-meta-grid {
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+  }
+  .task-item-row {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 8px;
+  }
+}

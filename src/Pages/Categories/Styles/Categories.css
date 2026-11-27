@@ -477,3 +477,22 @@
   cursor: pointer;
 }
 
+
+/* M3 Mobile Conversion (< 768px) */
+@media (max-width: 767px) {
+  .categories-page {
+    padding: 4px 2px 16px !important;
+  }
+  .categories-header h1 {
+    font-size: 20px;
+  }
+  .category-table-card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .cat-table-wrap {
+    overflow: visible !important;
+  }
+}

@@ -416,7 +416,7 @@ export const TechnicianDashboard: React.FC = () => {
       )}
 
       {/* SECTION 1: ASSIGNED SITE / PROJECT */}
-      <div className="worker-card">
+      <div id="tech-site-section" className="worker-card">
         <div className="worker-card-header">
           <div className="worker-card-header-left">
             <div className="worker-card-icon worker-card-icon-blue">
@@ -485,7 +485,7 @@ export const TechnicianDashboard: React.FC = () => {
       </div>
 
       {/* SECTION 2: DAILY ACTIVITIES / TASKS (AAJ KE KAAM) */}
-      <div className="worker-card">
+      <div id="tech-tasks-section" className="worker-card">
         <div className="worker-card-header">
           <div className="worker-card-header-left">
             <div className="worker-card-icon worker-card-icon-violet">
@@ -672,7 +672,7 @@ export const TechnicianDashboard: React.FC = () => {
       </div>
 
       {/* SECTION 3: MERA ATTENDANCE & SALARY (MY ATTENDANCE & PAY) */}
-      <div className="worker-card">
+      <div id="tech-attendance-section" className="worker-card">
         <div className="worker-card-header">
           <div className="worker-card-header-left">
             <div className="worker-card-icon worker-card-icon-amber">
@@ -786,7 +786,7 @@ export const TechnicianDashboard: React.FC = () => {
       </div>
 
       {/* SECTION 4: EXACT ASSIGNED TOOLS */}
-      <div className="worker-card">
+      <div id="tech-tools-section" className="worker-card">
         <div className="worker-card-header">
           <div className="worker-card-header-left">
             <div className="worker-card-icon worker-card-icon-teal">

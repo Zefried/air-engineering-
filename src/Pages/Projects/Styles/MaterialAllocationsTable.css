@@ -333,3 +333,20 @@
   justify-content: flex-end;
   gap: 0.5rem;
 }
+
+/* M3 Mobile Conversion (< 768px) */
+@media (max-width: 767px) {
+  .mat-alloc-card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .mat-kpi-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .mat-table-wrapper {
+    overflow: visible !important;
+  }
+}

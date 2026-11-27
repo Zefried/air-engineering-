@@ -1,0 +1,315 @@
+/* ==========================================================================
+   MATERIAL DESIGN 3 (M3) TOKENS & ANDROID PWA MOBILE SYSTEM
+   Strictly preserves desktop (>= 768px) while giving mobile (< 768px)
+   an authentic Android Material You app-shell feel.
+   ========================================================================== */
+
+:root {
+  /* M3 Tonal Palette */
+  --md-sys-color-primary: #1e1b4b;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #e0e7ff;
+  --md-sys-color-on-primary-container: #1e1b4b;
+
+  --md-sys-color-secondary: #0f766e;
+  --md-sys-color-secondary-container: #ccfbf1;
+  --md-sys-color-on-secondary-container: #115e59;
+
+  --md-sys-color-surface: #f8fafc;
+  --md-sys-color-surface-container-low: #ffffff;
+  --md-sys-color-surface-container: #f1f5f9;
+  --md-sys-color-surface-container-high: #e2e8f0;
+  --md-sys-color-on-surface: #0f172a;
+  --md-sys-color-on-surface-variant: #475569;
+  --md-sys-color-outline-variant: #e2e8f0;
+
+  /* M3 Shape Scale */
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* M3 Elevation Shadows */
+  --md-sys-elevation-1: 0 1px 3px 1px rgba(15, 23, 42, 0.06), 0 1px 2px 0 rgba(15, 23, 42, 0.1);
+  --md-sys-elevation-2: 0 2px 6px 2px rgba(15, 23, 42, 0.08), 0 1px 2px 0 rgba(15, 23, 42, 0.12);
+  --md-sys-elevation-3: 0 4px 8px 3px rgba(15, 23, 42, 0.10), 0 1px 3px 0 rgba(15, 23, 42, 0.15);
+
+  /* Mobile App Shell Metrics */
+  --m3-top-bar-height: 64px;
+  --m3-bottom-nav-height: 76px;
+}
+
+.dark {
+  --md-sys-color-primary: #818cf8;
+  --md-sys-color-on-primary: #1e1b4b;
+  --md-sys-color-primary-container: #312e81;
+  --md-sys-color-on-primary-container: #e0e7ff;
+  --md-sys-color-surface: #0b1220;
+  --md-sys-color-surface-container-low: #111827;
+  --md-sys-color-surface-container: #1e293b;
+  --md-sys-color-surface-container-high: #334155;
+  --md-sys-color-on-surface: #f8fafc;
+  --md-sys-color-on-surface-variant: #cbd5e1;
+  --md-sys-color-outline-variant: #1f2937;
+}
+
+/* Native Android PWA Touch & Scroll Ergonomics */
+@media (max-width: 767px) {
+  html,
+  body {
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--md-sys-color-surface);
+  }
+
+  /* Leave clean space for fixed M3 Bottom Navigation Bar + Android gesture bar */
+  .main-div {
+    padding: 12px 12px calc(var(--m3-bottom-nav-height) + 28px + env(safe-area-inset-bottom, 0px)) 12px !important;
+    background: var(--md-sys-color-surface);
+  }
+
+  /* M3 Top App Bar (64dp) on mobile */
+  .navbar {
+    height: var(--m3-top-bar-height) !important;
+    padding: 0 12px !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    background: var(--md-sys-color-surface-container-low) !important;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .navbar::after {
+    display: none !important;
+  }
+
+  .navbar .nav-title {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em;
+    color: var(--md-sys-color-on-surface);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 52vw;
+  }
+
+  .navbar .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px !important;
+  }
+
+  /* Prevent notification/profile dropdowns from clipping on narrow 360px Android screens */
+  .notif-box {
+    position: fixed !important;
+    top: calc(var(--m3-top-bar-height) + 6px) !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-height: 70vh !important;
+    border-radius: var(--md-sys-shape-corner-large) !important;
+    z-index: 120 !important;
+  }
+
+  .profile-box {
+    right: 12px !important;
+    top: calc(var(--m3-top-bar-height) + 6px) !important;
+    border-radius: var(--md-sys-shape-corner-large) !important;
+    z-index: 120 !important;
+  }
+
+  /* M3 Touch Feedback on buttons & interactive cards */
+  button:active,
+  .m3-touchable:active {
+    transform: scale(0.97);
+    transition: transform 0.08s ease;
+  }
+
+  /* Ensure M3 Modal Sheet / Dialog backdrop sits cleanly above bottom nav */
+  .m3-mobile-modal-root {
+    align-items: flex-end !important;
+    padding: 0 !important;
+    z-index: 140 !important;
+  }
+
+  /* Universal M3 Bottom Sheet Conversion for all existing modal overlays (< 768px) */
+  .modal-overlay,
+  .attendance-modal-overlay,
+  .modal-backdrop,
+  .worker-modal-overlay,
+  .product-modal-backdrop,
+  .imm-overlay,
+  .site-workers-modal-backdrop,
+  .mat-rev-modal-overlay,
+  .team-modal-backdrop,
+  .assign-modal-backdrop,
+  .return-modal-backdrop,
+  .journey-modal-backdrop {
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    z-index: 140 !important;
+  }
+
+  .modal-overlay > div,
+  .attendance-modal-overlay > div,
+  .modal-backdrop > div,
+  .worker-modal-overlay > div,
+  .product-modal-backdrop > div,
+  .imm-overlay > div,
+  .site-workers-modal-backdrop > div,
+  .mat-rev-modal-overlay > div,
+  .team-modal-backdrop > div,
+  .assign-modal-backdrop > div,
+  .return-modal-backdrop > div,
+  .journey-modal-backdrop > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 90vh !important;
+    margin: 0 !important;
+    border-radius: 28px 28px 0 0 !important;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+    overflow-y: auto !important;
+    animation: m3GlobalSheetUp 0.22s cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+@keyframes m3GlobalSheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   GLOBAL M3 MOBILE COMPONENT PRIMITIVES (< 768px)
+   Applies 48dp touch ergonomics, 16px anti-zoom inputs, and M3 Card-Tables.
+   ========================================================================== */
+@media (max-width: 767px) {
+  /* M3 Outlined Form Inputs (46dp+ height, 16px prevents Android/iOS zoom) */
+  .main-div input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .main-div select,
+  .main-div textarea {
+    min-height: 44px;
+    font-size: 16px !important;
+    border-radius: 12px;
+  }
+
+  /* Universal M3 Stacked Card-Table Pattern for wide desktop tables */
+  .mockup-table,
+  .custom-products-table,
+  .team-table,
+  .mat-table,
+  .cat-table,
+  .contracts-table,
+  .materials-table {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .mockup-table thead,
+  .custom-products-table thead,
+  .team-table thead,
+  .mat-table thead,
+  .cat-table thead,
+  .contracts-table thead,
+  .materials-table thead {
+    display: none !important;
+  }
+
+  .mockup-table tbody,
+  .custom-products-table tbody,
+  .team-table tbody,
+  .mat-table tbody,
+  .cat-table tbody,
+  .contracts-table tbody,
+  .materials-table tbody {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .mockup-table tbody tr,
+  .custom-products-table tbody tr,
+  .team-table tbody tr,
+  .mat-table tbody tr,
+  .cat-table tbody tr,
+  .contracts-table tbody tr,
+  .materials-table tbody tr {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    background: var(--md-sys-color-surface-container-low, #ffffff) !important;
+    border: 1px solid var(--md-sys-color-outline-variant, #e2e8f0) !important;
+    border-radius: 16px !important;
+    padding: 14px !important;
+    box-shadow: var(--md-sys-elevation-1) !important;
+  }
+
+  .mockup-table tbody td,
+  .custom-products-table tbody td,
+  .team-table tbody td,
+  .mat-table tbody td,
+  .cat-table tbody td,
+  .contracts-table tbody td,
+  .materials-table tbody td {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+    padding: 4px 0 !important;
+    border: none !important;
+    text-align: left !important;
+  }
+
+  .mockup-table tbody td:first-child,
+  .custom-products-table tbody td:first-child,
+  .team-table tbody td:first-child,
+  .mat-table tbody td:first-child,
+  .cat-table tbody td:first-child,
+  .contracts-table tbody td:first-child,
+  .materials-table tbody td:first-child {
+    padding-bottom: 8px !important;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant, #f1f5f9) !important;
+    font-weight: 700;
+  }
+
+  .mockup-table tbody td:last-child,
+  .custom-products-table tbody td:last-child,
+  .team-table tbody td:last-child,
+  .mat-table tbody td:last-child,
+  .cat-table tbody td:last-child,
+  .contracts-table tbody td:last-child,
+  .materials-table tbody td:last-child {
+    padding-top: 8px !important;
+    border-top: 1px solid var(--md-sys-color-outline-variant, #f1f5f9) !important;
+    justify-content: flex-end !important;
+  }
+}
+
+/* M3 Single-Column Mobile Forms (< 768px) */
+@media (max-width: 767px) {
+  .main-div form .form-grid,
+  .main-div form .form-row,
+  .main-div form [class*="-grid"] {
+    grid-template-columns: 1fr !important;
+    flex-direction: column !important;
+  }
+
+  .main-div form button[type="submit"] {
+    min-height: 48px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+}

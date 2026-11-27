@@ -238,3 +238,17 @@
   border-color: var(--accent, #0d9488);
   box-shadow: 0 0 0 3px var(--accent-light, #ccfbf1);
 }
+
+/* M3 Mobile Conversion (< 768px) */
+@media (max-width: 767px) {
+  .materials-stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .materials-table-container {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}

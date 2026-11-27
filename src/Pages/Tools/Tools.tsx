@@ -15,6 +15,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { M3Fab } from '../../Components/M3/M3Fab';
 import './Styles/Tools.css';
 import { INITIAL_TOOLS, TOOL_CATEGORIES } from './toolTypes';
 import type { ToolItem, ToolCondition, ToolStatus } from './toolTypes';
@@ -607,6 +608,9 @@ export const Tools: React.FC = () => {
           onAddNote={handleAddNoteToTool}
         />
       )}
+
+      {/* Mobile M3 Floating Action Button */}
+      <M3Fab icon={<Plus size={22} />} label="Add Tool" to="/dashboard/add-tool" />
     </div>
   );
 };

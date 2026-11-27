@@ -1,6 +1,8 @@
 import { useState, useContext, useMemo } from "react";
 import { Sidebar } from "../Components/Sidebar";
 import { Navbar } from "../Components/Navbar";
+import { M3BottomNav } from "../Components/M3/M3BottomNav";
+import { M3MoreMenuSheet } from "../Components/M3/M3MoreMenuSheet";
 import { getSidebarNavigation } from "../config/navigation";
 import { Outlet } from "react-router-dom";
 import { AuthContext } from "../Context/AuthContextValue";
@@ -8,7 +10,10 @@ import "../Components/Style/Dashboard.css";
 
 export const DashboardLayout = () => {
   const auth = useContext(AuthContext);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth >= 768 : true
+  );
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [dark, setDark] = useState(false);
   const [showNotif, setShowNotif] = useState(false);
@@ -32,7 +37,7 @@ export const DashboardLayout = () => {
           />
         )}
 
-        {/* Sidebar */}
+        {/* Sidebar (Desktop & Optional Mobile Drawer) */}
         <Sidebar
           menu={menu}
           setSidebarOpen={setSidebarOpen}
@@ -58,6 +63,14 @@ export const DashboardLayout = () => {
             <Outlet />
           </div>
         </div>
+
+        {/* Material Design 3 Mobile-Only Bottom Navigation Bar & More Sheet */}
+        <M3BottomNav role={user.role} onOpenMore={() => setMoreMenuOpen(true)} />
+        <M3MoreMenuSheet
+          open={moreMenuOpen}
+          onClose={() => setMoreMenuOpen(false)}
+          menu={menu}
+        />
 
       </div>
     </div>

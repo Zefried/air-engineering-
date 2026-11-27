@@ -205,3 +205,23 @@
 .search-bar input:focus { outline: none; background: var(--card-bg, #ffffff); border-color: var(--accent, #0d9488); box-shadow: 0 0 0 3px var(--accent-light, #ccfbf1); }
 
 .dark .service-modal { border: 1px solid var(--border-color); }
+
+/* M3 Mobile Conversion (< 768px) */
+@media (max-width: 767px) {
+  .contracts-table-container {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .filter-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 8px;
+  }
+  .filter-tab {
+    min-height: 40px;
+    border-radius: 9999px;
+    white-space: nowrap;
+  }
+}

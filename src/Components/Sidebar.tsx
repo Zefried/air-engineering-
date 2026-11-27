@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import "./Style/Sidebar.css";
 import { useNavigate, useLocation } from "react-router-dom";
 
@@ -31,22 +31,37 @@ export const Sidebar = ({
   const navigate = useNavigate();
   const location = useLocation();
 
-  const isMobile = window.innerWidth < 768;
+  const closeOnMobile = () => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      setSidebarOpen(false);
+    }
+  };
 
   return (
     <div className={`sidebar ${sidebarOpen ? "open" : "closed"}`}>
-      {/* Logo section */}
+      {/* Logo / Drawer Header */}
       <div className="sidebar-brand">
-        <div className="brand-logo">
-          <img
-            src="https://www.shutterstock.com/image-vector/speedo-meter-logo-vector-illustration-600nw-2688888335.jpg"
-            alt="Fixo Logo"
-          />
+        <div className="sidebar-brand-left">
+          <div className="brand-logo" aria-hidden="true">
+            <span style={{ fontWeight: 800, fontSize: 16, letterSpacing: "-0.03em" }}>A</span>
+          </div>
+
+          {sidebarOpen && (
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              <span className="brand-name">AirOpps</span>
+              <span className="brand-sub md:hidden">Operations Suite</span>
+            </div>
+          )}
         </div>
 
-        {sidebarOpen && (
-          <span className="brand-name">AirOpps</span>
-        )}
+        <button
+          type="button"
+          className="m3-drawer-close-btn md:hidden"
+          onClick={() => setSidebarOpen(false)}
+          aria-label="Close navigation menu"
+        >
+          <X size={20} />
+        </button>
       </div>
 
       {/* Navigation */}
@@ -57,9 +72,7 @@ export const Sidebar = ({
 
           const isActive = item.path
             ? location.pathname === item.path
-            : item.children?.some(
-                (sub) => location.pathname === sub.path
-              );
+            : item.children?.some((sub) => location.pathname === sub.path);
 
           return (
             <div key={item.name}>
@@ -70,22 +83,19 @@ export const Sidebar = ({
                     setOpenMenu(isOpen ? null : item.name);
                   } else if (item.path) {
                     navigate(item.path);
-
-                    if (isMobile) {
-                      setSidebarOpen(false);
-                    }
+                    closeOnMobile();
                   }
                 }}
                 className={`menu-item ${isActive ? "active" : ""}`}
               >
                 <div className="menu-left">
-                  <Icon size={18} />
+                  <Icon size={20} />
                   {sidebarOpen && <span>{item.name}</span>}
                 </div>
 
                 {item.children && sidebarOpen && (
                   <ChevronDown
-                    size={16}
+                    size={18}
                     className={`chevron ${isOpen ? "rotate" : ""}`}
                   />
                 )}
@@ -96,8 +106,7 @@ export const Sidebar = ({
                 <div className="submenu">
                   {item.children.map((sub) => {
                     const SubIcon = sub.icon;
-                    const isSubActive =
-                      location.pathname === sub.path;
+                    const isSubActive = location.pathname === sub.path;
 
                     return (
                       <div
@@ -107,22 +116,17 @@ export const Sidebar = ({
 
                           if (sub.path) {
                             navigate(sub.path);
-
-                            if (isMobile) {
-                              setSidebarOpen(false);
-                            }
+                            closeOnMobile();
                           }
                         }}
-                        className={`submenu-item ${
-                          isSubActive ? "active" : ""
-                        }`}
+                        className={`submenu-item ${isSubActive ? "active" : ""}`}
                         style={{
                           display: "flex",
                           alignItems: "center",
-                          gap: "8px",
+                          gap: "10px",
                         }}
                       >
-                        {SubIcon && <SubIcon size={15} />}
+                        {SubIcon && <SubIcon size={16} />}
                         <span>{sub.name}</span>
                       </div>
                     );

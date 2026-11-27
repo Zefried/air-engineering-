@@ -245,3 +245,14 @@
     align-items: flex-start;
   }
 }
+
+/* M3 Mobile Conversion (< 768px) */
+@media (max-width: 767px) {
+  .add-employee-page {
+    padding: 4px 2px 16px !important;
+  }
+  .add-employee-card {
+    border-radius: 16px !important;
+    padding: 16px 14px !important;
+  }
+}

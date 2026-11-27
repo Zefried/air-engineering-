@@ -12,6 +12,8 @@ import {
   CalendarDays,
   BellRing,
   AlertTriangle,
+  Boxes,
+  FileSpreadsheet,
 } from "lucide-react";
 import type { Role } from "../Context/AuthContextValue";
 
@@ -24,6 +26,8 @@ const PaymentReminders = lazy(() => import("../Pages/PaymentReminders/PaymentRem
 const WorkforceReport = lazy(() => import("../Pages/Reports/WorkforceReportPage"));
 const SiteActivityReport = lazy(() => import("../Pages/Reports/SiteActivityReportPage"));
 const LowStockReport = lazy(() => import("../Pages/Reports/LowStockReportPage"));
+const StockReport = lazy(() => import("../Pages/Reports/StockReportPage"));
+const DownloadReport = lazy(() => import("../Pages/Reports/DownloadReportPage"));
 const Tools = lazy(() => import("../Pages/Tools/Tools"));
 const AddTool = lazy(() => import("../Pages/Tools/AddTool"));
 const Materials = lazy(() => import("../Pages/Materials/Materials"));
@@ -116,12 +120,44 @@ export const navigationConfig: NavigationItem[] = [
     showInSidebar: true,
   },
   {
+    name: "Complete Stock Report",
+    icon: Boxes,
+    path: "/dashboard/stock-report",
+    element: React.createElement(StockReport),
+    allowedRoles: ["admin", "manager", "subadmin"],
+    showInSidebar: true,
+  },
+  {
     name: "Low Stock Alerts",
     icon: AlertTriangle,
     path: "/dashboard/low-stock-report",
     element: React.createElement(LowStockReport),
     allowedRoles: ["admin", "manager", "subadmin"],
     showInSidebar: true,
+  },
+  {
+    name: "Reports",
+    icon: FileSpreadsheet,
+    allowedRoles: ["admin", "manager", "subadmin"],
+    showInSidebar: true,
+    children: [
+      {
+        name: "Download Material Report",
+        icon: Boxes,
+        path: "/dashboard/reports/material-export",
+        element: React.createElement(DownloadReport, { reportType: "material" }),
+        allowedRoles: ["admin", "manager", "subadmin"],
+        showInSidebar: true,
+      },
+      {
+        name: "Download Tool Report",
+        icon: Wrench,
+        path: "/dashboard/reports/tool-export",
+        element: React.createElement(DownloadReport, { reportType: "tool" }),
+        allowedRoles: ["admin", "manager", "subadmin"],
+        showInSidebar: true,
+      },
+    ],
   },
   {
     name: "Daily Activities",

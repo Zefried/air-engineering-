@@ -974,3 +974,39 @@
   color: #94a3b8;
   margin: 0;
 }
+
+/* M3 Mobile Conversion (< 768px) */
+@media (max-width: 767px) {
+  .worker-dashboard-container {
+    padding: 4px 2px 16px !important;
+  }
+  .worker-header-row {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .worker-refresh-btn {
+    min-height: 44px;
+    border-radius: 12px;
+    justify-content: center;
+  }
+  .worker-card {
+    border-radius: 16px !important;
+    padding: 14px !important;
+    margin-bottom: 14px !important;
+  }
+  .worker-tool-main-row {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 10px;
+  }
+  .worker-return-btn,
+  .worker-btn-primary,
+  .worker-btn-secondary {
+    min-height: 46px !important;
+    border-radius: 12px !important;
+    width: 100%;
+    justify-content: center;
+  }
+}

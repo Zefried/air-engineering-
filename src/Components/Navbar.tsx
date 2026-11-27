@@ -1,4 +1,4 @@
-import { Bell, Moon, Sun, PanelLeft, User, LogOut } from "lucide-react";
+import { Bell, Moon, Sun, PanelLeft, Menu, User, LogOut } from "lucide-react";
 import "./Style/Navbar.css";
 import { useContext, useEffect, useState, useCallback, useRef } from "react";
 import { AuthContext } from "../Context/AuthContextValue";
@@ -119,35 +119,43 @@ export const Navbar = ({
       style={{ color: dark ? "white" : "black" }}
     >
       {/* LEFT */}
-      <div className="flex items-center gap-3">
-        <PanelLeft
-          size={18}
-          className="cursor-pointer"
+      <div className="flex items-center gap-2 md:gap-3">
+        <button
+          type="button"
+          className="icon-btn"
+          aria-label="Open navigation menu"
           onClick={() => setSidebarOpen((prev) => !prev)}
-        />
+        >
+          <Menu size={22} className="md:hidden" />
+          <PanelLeft size={18} className="hidden md:block" />
+        </button>
         <span className="nav-title">{pageTitle}</span>
       </div>
 
       {/* RIGHT */}
-      <div className="flex items-center gap-4 extra-margin">
+      <div className="flex items-center gap-1 md:gap-4 extra-margin">
         <button
+          type="button"
           onClick={() => setDark((prev) => !prev)}
           className="icon-btn"
           aria-label="Toggle theme"
         >
-          {dark ? <Sun size={15} /> : <Moon size={15} />}
+          {dark ? <Sun size={18} /> : <Moon size={18} />}
         </button>
 
         <div className="relative">
-          <div
-            style={{ position: "relative", cursor: "pointer", display: "inline-flex" }}
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Notifications"
+            style={{ position: "relative" }}
             onClick={() => setShowNotif((prev) => !prev)}
           >
-            <Bell size={18} className="icon-btn-bell" />
+            <Bell size={19} className="icon-btn-bell" />
             {unreadCount > 0 && (
               <span className="notif-badge">{unreadCount > 9 ? "9+" : unreadCount}</span>
             )}
-          </div>
+          </button>
 
           {showNotif && (
             <div className="notif-box">

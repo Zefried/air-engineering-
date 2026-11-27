@@ -592,3 +592,43 @@
     width: 100%;
   }
 }
+
+/* M3 Mobile Conversion (< 768px) */
+@media (max-width: 767px) {
+  .tools-mockup-page {
+    padding: 4px 2px 16px;
+  }
+  .tools-mockup-header {
+    margin-bottom: 14px;
+  }
+  .tools-mockup-header h1 {
+    font-size: 20px;
+  }
+  .btn-add-equipment-black {
+    display: none !important; /* Handled by M3Fab */
+  }
+  .mockup-stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    margin-bottom: 14px;
+  }
+  .mockup-stat-card {
+    padding: 12px !important;
+    border-radius: 16px !important;
+    gap: 10px !important;
+  }
+  .mockup-toolbar-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .mockup-table-card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .mockup-table-wrapper {
+    overflow: visible !important;
+  }
+}

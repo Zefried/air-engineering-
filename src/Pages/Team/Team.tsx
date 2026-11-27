@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { M3Fab } from '../../Components/M3/M3Fab';
 import {
   Users,
   Shield,
@@ -579,6 +580,9 @@ export const Team: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Mobile M3 Floating Action Button */}
+      <M3Fab icon={<Plus size={22} />} label="Add Member" to="/dashboard/add-employee" />
     </div>
   );
 };

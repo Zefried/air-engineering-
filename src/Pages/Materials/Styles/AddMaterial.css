@@ -122,3 +122,11 @@
     gap: 20px;
   }
 }
+
+/* M3 Mobile Conversion (< 768px) */
+@media (max-width: 767px) {
+  .add-material-page,
+  .add-material-container {
+    padding: 4px 2px 16px !important;
+  }
+}

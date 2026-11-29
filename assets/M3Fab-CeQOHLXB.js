@@ -1,0 +1,1 @@
+import{A as e,a as t,k as n}from"./index-djmwHh5w.js";e();var r=t(),i=({icon:e,label:t,onClick:i,to:a,ariaLabel:o})=>{let s=n();return(0,r.jsxs)(`button`,{type:`button`,className:`m3-fab ${t?`extended`:``}`,onClick:()=>{a?s(a):i&&i()},"aria-label":o||t||`Create`,children:[e,t&&(0,r.jsx)(`span`,{children:t})]})};export{i as t};

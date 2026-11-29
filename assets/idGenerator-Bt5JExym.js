@@ -1,0 +1,1 @@
+var e=(e=`id`)=>`${e}-${Date.now()}-${Math.floor(Math.random()*1e4)}`;export{e as t};

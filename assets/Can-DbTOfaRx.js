@@ -1,0 +1,1 @@
+import{A as e,a as t,i as n,j as r}from"./index-djmwHh5w.js";var i=r(e(),1),a=t(),o=({roles:e,children:t,fallback:r=null})=>{let o=(0,i.useContext)(n)?.user?.role;return!e||e.length===0||o&&e.includes(o)?(0,a.jsx)(a.Fragment,{children:t}):(0,a.jsx)(a.Fragment,{children:r})};export{o as t};

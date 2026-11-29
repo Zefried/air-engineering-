@@ -1,0 +1,1 @@
+import{n as e}from"./index-djmwHh5w.js";var t={getAll:async t=>(await e.get(`/products`,{params:t})).data,getById:async t=>(await e.get(`/products/${t}`)).data,create:async t=>(await e.post(`/products`,t)).data,update:async(t,n)=>(await e.put(`/products/${t}`,n)).data,delete:async t=>(await e.delete(`/products/${t}`)).data};export{t};

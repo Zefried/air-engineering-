@@ -17,7 +17,7 @@ import {
 import { Link } from 'react-router-dom';
 import { M3Fab } from '../../Components/M3/M3Fab';
 import './Styles/Tools.css';
-import { INITIAL_TOOLS, TOOL_CATEGORIES } from './toolTypes';
+import { TOOL_CATEGORIES } from './toolTypes';
 import type { ToolItem, ToolCondition, ToolStatus } from './toolTypes';
 import { AssignToolModal } from './Components/AssignToolModal';
 import { ReturnToolModal } from './Components/ReturnToolModal';
@@ -26,7 +26,7 @@ import Pagination from '../../Components/Pagination/Pagination';
 import { toolsApi } from '../../api/toolsApi';
 
 export const Tools: React.FC = () => {
-  const [tools, setTools] = useState<ToolItem[]>(INITIAL_TOOLS);
+  const [tools, setTools] = useState<ToolItem[]>([]);
   const [kpiCounts, setKpiCounts] = useState<{
     total_tools: number;
     in_field: number;
@@ -58,7 +58,7 @@ export const Tools: React.FC = () => {
     try {
       setIsLoading(true);
       const res = await toolsApi.getAll();
-      if (res && res.tools && res.tools.length > 0) {
+      if (res && Array.isArray(res.tools)) {
         setTools(res.tools);
       }
       if (res && res.kpis) {

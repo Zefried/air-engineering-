@@ -15,19 +15,12 @@ import { Link } from 'react-router-dom';
 import { M3Fab } from '../../Components/M3/M3Fab';
 import './Styles/Projects.css';
 import type { ProjectSiteItem, ProjectWorker, ProjectStatus } from './projectTypes';
-import { INITIAL_PROJECT_SITES } from './projectTypes';
 import { ManageSiteWorkersModal } from './Components/ManageSiteWorkersModal';
 import { IssueMaterialModal } from './Components/IssueMaterialModal';
 import { MaterialAllocationsTable } from './Components/MaterialAllocationsTable';
 import { projectsApi } from '../../api/projectsApi';
 import type { ProjectItem } from '../../api/projectsApi';
 import { usersApi } from '../../api/usersApi';
-
-const DEFAULT_ALL_WORKERS: ProjectWorker[] = [
-  { id: 4, name: 'Rahul Kumar', email: 'worker1@123', role: 'worker', phone: '+91 98765 43210' },
-  { id: 5, name: 'Mohammed Zafar', email: 'worker2@123', role: 'worker', phone: '+91 98765 77889' },
-  { id: 6, name: 'Amit Das', email: 'worker3@123', role: 'worker', phone: '+91 98765 11223' },
-];
 
 export const Projects: React.FC = () => {
   // Navigation tabs: 'projects' | 'allocations'
@@ -38,7 +31,7 @@ export const Projects: React.FC = () => {
   const [isLoadingProjects, setIsLoadingProjects] = useState<boolean>(true);
 
   // Available Workers for Site Crew management
-  const [availableWorkers, setAvailableWorkers] = useState<ProjectWorker[]>(DEFAULT_ALL_WORKERS);
+  const [availableWorkers, setAvailableWorkers] = useState<ProjectWorker[]>([]);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('All');
 
@@ -145,8 +138,7 @@ export const Projects: React.FC = () => {
   };
 
   // Normalize API projects for UI display
-  const displayProjects: (ProjectSiteItem & { dbId: number })[] = apiProjects.length > 0
-    ? apiProjects.map((p) => {
+  const displayProjects: (ProjectSiteItem & { dbId: number })[] = apiProjects.map((p) => {
         let mappedStatus: ProjectStatus = 'In Progress';
         if (p.status === 'planning') mappedStatus = 'Planning';
         else if (p.status === 'on_hold') mappedStatus = 'On Hold';
@@ -172,8 +164,7 @@ export const Projects: React.FC = () => {
           })),
           description: p.description || undefined,
         };
-      })
-    : INITIAL_PROJECT_SITES.map((p, idx) => ({ ...p, dbId: idx + 1 }));
+      });
 
   // Filtered Projects
   const filteredProjects = displayProjects.filter((p) => {

@@ -28,65 +28,8 @@ export interface CategoryItem {
   productCount: number;
 }
 
-const FALLBACK_CATEGORIES: CategoryItem[] = [
-  {
-    id: "1",
-    name: "HVAC Equipment & Units",
-    slug: "hvac-equipment",
-    parentId: null,
-    description: "Primary cooling and heating machinery",
-    defaultUom: "Pieces",
-    productCount: 14,
-  },
-  {
-    id: "2",
-    name: "VRF / VRV Systems",
-    slug: "vrf-vrv-systems",
-    parentId: "1",
-    description: "Variable Refrigerant Flow outdoor and indoor modules",
-    defaultUom: "Pieces",
-    productCount: 6,
-  },
-  {
-    id: "4",
-    name: "Ducting & Piping Materials",
-    slug: "ducting-piping-materials",
-    parentId: null,
-    description: "Core distribution plumbing, piping, and sheet metal",
-    defaultUom: "Meters",
-    productCount: 28,
-  },
-  {
-    id: "5",
-    name: "Copper Pipes & Tubes",
-    slug: "copper-pipes-tubes",
-    parentId: "4",
-    description: "Refrigerant grade seamless copper pipes",
-    defaultUom: "Meters",
-    productCount: 12,
-  },
-  {
-    id: "7",
-    name: "Consumables & Gases",
-    slug: "consumables-gases",
-    parentId: null,
-    description: "Field recharging gases, brazing rods, and chemicals",
-    defaultUom: "Kg",
-    productCount: 16,
-  },
-  {
-    id: "8",
-    name: "Refrigerant Gases",
-    slug: "refrigerant-gases",
-    parentId: "7",
-    description: "R-32, R-410A, R-134a cylinders and cans",
-    defaultUom: "Kg",
-    productCount: 7,
-  },
-];
-
 export const Categories: React.FC = () => {
-  const [categories, setCategories] = useState<CategoryItem[]>(FALLBACK_CATEGORIES);
+  const [categories, setCategories] = useState<CategoryItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
 

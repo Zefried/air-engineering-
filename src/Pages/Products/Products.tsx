@@ -18,7 +18,6 @@ import {
 import { Link } from 'react-router-dom';
 import { M3Fab } from '../../Components/M3/M3Fab';
 import './Styles/Products.css';
-import { INITIAL_PRODUCTS } from './productTypes';
 import type { ProductItem } from './productTypes';
 import { productsApi } from '../../api/productsApi';
 import type { ProductResponse } from '../../api/productsApi';
@@ -27,8 +26,8 @@ import type { CategoryItem } from '../../api/categoriesApi';
 import Pagination from '../../Components/Pagination/Pagination';
 
 export const Products: React.FC = () => {
-  const [products, setProducts] = useState<ProductItem[]>(INITIAL_PRODUCTS);
-  const [expandedId, setExpandedId] = useState<string | null>("PRD-001");
+  const [products, setProducts] = useState<ProductItem[]>([]);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [activeTab, setActiveTab] = useState<"All Products" | "In Stock" | "Low Stock Alert">("All Products");
   const [selectedCategory, setSelectedCategory] = useState("All Categories");
@@ -36,10 +35,10 @@ export const Products: React.FC = () => {
 
   // KPIs
   const [kpis, setKpis] = useState({
-    total_items: 24,
-    total_variants: 68,
-    low_stock_alerts: 4,
-    out_of_stock: 2,
+    total_items: 0,
+    total_variants: 0,
+    low_stock_alerts: 0,
+    out_of_stock: 0,
   });
 
   // Pagination state

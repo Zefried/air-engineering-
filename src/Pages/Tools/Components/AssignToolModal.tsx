@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, Check, Calendar, User, Briefcase, Clock, Layers, FileText, ChevronDown, AlertCircle } from 'lucide-react';
 import type { ToolItem, ToolCondition } from '../toolTypes';
-import { WORKERS_LIST, PROJECTS_LIST } from '../toolTypes';
 import { usersApi } from '../../../api/usersApi';
 import type { UserItem } from '../../../api/usersApi';
 import { projectsApi } from '../../../api/projectsApi';
@@ -36,14 +35,10 @@ export const AssignToolModal: React.FC<AssignToolModalProps> = ({
   onClose,
   onAssign,
 }) => {
-  const [workers, setWorkers] = useState<{ id: string; name: string; info: string }[]>(
-    WORKERS_LIST.map(w => ({ id: w.id, name: w.name, info: `${w.trade} — ${w.id}` }))
-  );
-  const [projectOptions, setProjectOptions] = useState<string[]>(() => {
-    return PROJECTS_LIST.map((p) => p.full);
-  });
+  const [workers, setWorkers] = useState<{ id: string; name: string; info: string }[]>([]);
+  const [projectOptions, setProjectOptions] = useState<string[]>([]);
   const [selectedWorkerId, setSelectedWorkerId] = useState<string>("");
-  const [projectName, setProjectName] = useState(() => projectOptions[0] || PROJECTS_LIST[0].full);
+  const [projectName, setProjectName] = useState<string>("");
   const [assignedCondition, setAssignedCondition] = useState<ToolCondition>(tool.currentCondition || "Good");
   const [durationPreset, setDurationPreset] = useState<"1 Day" | "3 Days" | "1 Week" | "Custom">("1 Day");
   const [customReturnDate, setCustomReturnDate] = useState(() => {
@@ -58,10 +53,12 @@ export const AssignToolModal: React.FC<AssignToolModalProps> = ({
   // Load registered workers and real projects from backend
   useEffect(() => {
     let isMounted = true;
-    usersApi.getAll({ role: 'worker' })
+    usersApi.getAll({ per_page: 100 })
       .then((res) => {
         if (!isMounted) return;
-        const workerList = res?.data?.data || [];
+        const workerList = (res?.data?.data || []).filter(
+          (w: UserItem) => w.role === 'worker' || w.role === 'technician'
+        );
         if (workerList.length > 0) {
           const mapped = workerList.map((w: UserItem) => ({
             id: String(w.id),
@@ -71,11 +68,15 @@ export const AssignToolModal: React.FC<AssignToolModalProps> = ({
           setWorkers(mapped);
           setSelectedWorkerId(mapped[0].id);
         } else {
-          setSelectedWorkerId(WORKERS_LIST[0].id);
+          setWorkers([]);
+          setSelectedWorkerId("");
         }
       })
       .catch(() => {
-        if (isMounted) setSelectedWorkerId(WORKERS_LIST[0].id);
+        if (isMounted) {
+          setWorkers([]);
+          setSelectedWorkerId("");
+        }
       });
 
     projectsApi.getAll()
@@ -88,10 +89,16 @@ export const AssignToolModal: React.FC<AssignToolModalProps> = ({
           );
           setProjectOptions(mapped);
           setProjectName(mapped[0]);
+        } else {
+          setProjectOptions([]);
+          setProjectName("");
         }
       })
-      .catch((err: unknown) => {
-        console.warn("Could not load backend projects, using fallbacks", err);
+      .catch(() => {
+        if (isMounted) {
+          setProjectOptions([]);
+          setProjectName("");
+        }
       });
 
     return () => { isMounted = false; };

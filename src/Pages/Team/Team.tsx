@@ -22,72 +22,24 @@ import { usersApi } from '../../api/usersApi';
 import type { UserItem, UserPayload } from '../../api/usersApi';
 import Pagination from '../../Components/Pagination/Pagination';
 
-const FALLBACK_USERS: UserItem[] = [
-  {
-    id: 1,
-    name: "System Admin",
-    email: "zeffali7@gmail.com",
-    role: "admin",
-    phone: "+91 99000 11223",
-    created_at: "2026-11-09",
-    updated_at: "2026-11-09",
-  },
-  {
-    id: 3,
-    name: "Alex Manager",
-    email: "manager1@123",
-    role: "manager",
-    phone: "+91 98765 00001",
-    created_at: "2026-11-09",
-    updated_at: "2026-11-09",
-  },
-  {
-    id: 4,
-    name: "Rahul Kumar",
-    email: "worker1@123",
-    role: "worker",
-    phone: "+91 98765 43210",
-    created_at: "2026-11-09",
-    updated_at: "2026-11-09",
-  },
-  {
-    id: 5,
-    name: "Mohammed Zafar",
-    email: "worker2@123",
-    role: "worker",
-    phone: "+91 98765 77889",
-    created_at: "2026-11-09",
-    updated_at: "2026-11-09",
-  },
-  {
-    id: 6,
-    name: "Amit Das",
-    email: "worker3@123",
-    role: "worker",
-    phone: "+91 98765 11223",
-    created_at: "2026-11-09",
-    updated_at: "2026-11-09",
-  },
-];
-
 export const Team: React.FC = () => {
-  const [users, setUsers] = useState<UserItem[]>(FALLBACK_USERS);
+  const [users, setUsers] = useState<UserItem[]>([]);
   const [search, setSearch] = useState("");
   const [activeTab, setActiveTab] = useState("All Accounts");
   const [loading, setLoading] = useState(false);
 
   // KPIs
   const [kpis, setKpis] = useState({
-    total_users: 5,
-    managers: 1,
-    workers: 3,
-    admins: 1,
+    total_users: 0,
+    managers: 0,
+    workers: 0,
+    admins: 0,
   });
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
   const [lastPage, setLastPage] = useState(1);
-  const [totalItems, setTotalItems] = useState(5);
+  const [totalItems, setTotalItems] = useState(0);
   const [perPage, setPerPage] = useState(10);
 
   // Modals
